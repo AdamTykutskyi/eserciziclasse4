@@ -5,23 +5,19 @@
 //uguale al precedente
 import java.io.*;
 public class es22 {
-    public static void main(String[] args)throws Exception {
-        BufferedReader input= new BufferedReader(new InputStreamReader(System.in));
-        int i=0;
-        int n;
-        int num;
-        System.out.println(" dammi n");
-        n=Integer.parseInt(input.readLine());
-        int m[]= new int[n];
-        for(i=0;i<n;i++){
-            System.out.println("dammi il numero in posizione: "+i);
-            m[i]=Integer.parseInt(input.readLine());
-            if(i>0){
-                if(m[i]<=m[i-1]){
-                    System.out.println("la sequenza non è crescente");
-                    break;
-                }
+    public static void main(String[] args) throws Exception {
+        BufferedReader input = new BufferedReader(new InputStreamReader(System.in));
+        int precedente, numero;
+        System.out.println("Dammi il primo numero");
+        precedente = Integer.parseInt(input.readLine());
+        while (true) {
+            System.out.println("Dammi il numero successivo");
+            numero = Integer.parseInt(input.readLine());
+            if (numero<=precedente) {
+                System.out.println("La sequenza non è strettamente crescente");
+                break;
             }
+            precedente=numero;
         }
     }
 }
